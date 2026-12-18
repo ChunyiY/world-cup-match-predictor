@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Jamie: Probabilistic Forecasting for International Football"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Yang
+    given-names: Chunyi
+year: 2026
+license: MIT
+abstract: >-
+  Ensemble probabilistic forecasting system for international football,
+  combining Dixon-Coles score models, ordered logistic regression, and
+  calibrated multinomial classification for FIFA World Cup 2026 match analysis.
+keywords:
+  - football
+  - forecasting
+  - Dixon-Coles
+  - Elo
+  - World Cup

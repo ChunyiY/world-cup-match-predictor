@@ -1,11 +1,20 @@
 {
-  "fingerprint": "0805d69da545f6d6",
-  "calibrated": false,
-  "training_matches": 80,
+  "fingerprint": "c37cabf671b4c291",
+  "calibrated": true,
+  "training_matches": 6000,
   "ensemble_weights": [
-    0.35,
-    0.3,
-    0.35
+    0.15,
+    0.25,
+    0.6
   ],
-  "walk_forward_folds": 0
+  "walk_forward_folds": 3,
+  "baseline": {
+    "model_log_loss": 0.8615408395414265,
+    "model_accuracy": 0.6133333333333333,
+    "elo_log_loss": 0.9362233384240306,
+    "elo_accuracy": 0.52,
+    "majority_accuracy": 0.48333333333333334,
+    "log_loss_vs_elo": 0.07468249888260414,
+    "accuracy_vs_elo": 0.09333333333333327
+  }
 }

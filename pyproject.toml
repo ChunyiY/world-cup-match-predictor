@@ -1,18 +1,18 @@
 [project]
 name = "jamie-wc-agent"
 version = "1.0.0"
-description = "Jamie: The only WC agent you need — World Cup 2026 ML match intelligence"
+description = "Jamie: probabilistic forecasting for international football and FIFA World Cup 2026 match analysis"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Jamie WC Agent Contributors" }]
-keywords = ["world-cup", "football", "soccer", "machine-learning", "streamlit"]
+authors = [{ name = "Chunyi Yang" }]
+keywords = ["world-cup", "football", "forecasting", "dixon-coles", "elo", "machine-learning"]
 classifiers = [
     "Development Status :: 4 - Beta",
-    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3.11",
-    "Topic :: Games/Entertainment",
+    "Topic :: Scientific/Engineering",
 ]
 
 dependencies = [

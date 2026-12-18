@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="460" viewBox="0 0 980 460" role="img" aria-labelledby="ens-title ens-desc">
+  <title id="ens-title">Ensemble decision logic</title>
+  <desc id="ens-desc">Three component forecasts are blended, uncertainty is computed from disagreement and binomial variance, and knockout matches add an advance model.</desc>
+  <rect width="980" height="460" fill="#f8fafc"/>
+  <text x="490" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#0f172a">Figure 3. Ensemble logic and uncertainty</text>
+  <rect x="40" y="64" width="280" height="120" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="180" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Component forecasts</text>
+  <text x="60" y="120" font-family="Georgia, serif" font-size="12" fill="#334155">pDC from score matrix margins</text>
+  <text x="60" y="142" font-family="Georgia, serif" font-size="12" fill="#334155">pOL from cumulative logits</text>
+  <text x="60" y="164" font-family="Georgia, serif" font-size="12" fill="#334155">pML from calibrated multinomial</text>
+  <rect x="360" y="64" width="260" height="120" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="490" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Weight selection</text>
+  <text x="380" y="120" font-family="Georgia, serif" font-size="12" fill="#334155">Default: (0.35, 0.30, 0.35)</text>
+  <text x="380" y="142" font-family="Georgia, serif" font-size="12" fill="#334155">Walk-forward grid search</text>
+  <text x="380" y="164" font-family="Georgia, serif" font-size="12" fill="#334155">Objective: multiclass log-loss</text>
+  <rect x="660" y="64" width="280" height="120" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="800" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Blend and normalize</text>
+  <text x="680" y="120" font-family="Georgia, serif" font-size="12" fill="#334155">Linear pool of three vectors</text>
+  <text x="680" y="142" font-family="Georgia, serif" font-size="12" fill="#334155">Clip to [1e-9, 1]</text>
+  <text x="680" y="164" font-family="Georgia, serif" font-size="12" fill="#334155">Divide by the simplex sum</text>
+  <polygon points="320,124 360,124 360,116 376,130 360,144 360,136 320,136" fill="#0f766e"/>
+  <polygon points="620,124 660,124 660,116 676,130 660,144 660,136 620,136" fill="#0f766e"/>
+  <rect x="40" y="230" width="430" height="180" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="255" y="258" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Uncertainty half-width</text>
+  <text x="64" y="292" font-family="Georgia, serif" font-size="13" fill="#334155">spread_k = sd(pDC,k, pOL,k, pML,k)</text>
+  <text x="64" y="318" font-family="Georgia, serif" font-size="13" fill="#334155">binomial_k = 1.645 √[pk (1 − pk)]</text>
+  <text x="64" y="344" font-family="Georgia, serif" font-size="13" fill="#334155">δk = 0.6 · spread_k + 0.4 · binomial_k</text>
+  <text x="64" y="376" font-family="Georgia, serif" font-size="12" fill="#64748b">Reported as an approximate 90% interval</text>
+  <text x="64" y="396" font-family="Georgia, serif" font-size="12" fill="#64748b">around each blended outcome probability.</text>
+  <rect x="510" y="230" width="430" height="180" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="725" y="258" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Knockout advance logic</text>
+  <text x="534" y="292" font-family="Georgia, serif" font-size="13" fill="#334155">If group stage: report 1X2 only</text>
+  <text x="534" y="318" font-family="Georgia, serif" font-size="13" fill="#334155">If knockout and shootout history exists:</text>
+  <text x="534" y="344" font-family="Georgia, serif" font-size="13" fill="#334155">split draws via extra time and PK share</text>
+  <text x="534" y="370" font-family="Georgia, serif" font-size="13" fill="#334155">Else: allocate half of P(draw) to each side</text>
+  <text x="534" y="396" font-family="Georgia, serif" font-size="12" fill="#64748b">Shootout rates use Beta(5,5) shrinkage.</text>
+</svg>

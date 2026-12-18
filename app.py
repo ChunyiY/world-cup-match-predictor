@@ -1,4 +1,4 @@
-"""Jamie — World Cup agent Streamlit frontend (fixtures · ML · player intel)."""
+"""Jamie — international football forecasting dashboard (fixtures, models, squad context)."""
 
 from __future__ import annotations
 
@@ -110,8 +110,8 @@ CUSTOM_CSS = """
 """
 
 DISCLAIMER = (
-    "本工具仅供球迷研究与娱乐。预测基于历史国际比赛数据与滚动时间验证，"
-    "过往表现不代表未来结果。不构成财务或博彩建议 — 下注前请对比真实赔率并量力而行。"
+    "本系统用于国际足球比赛的概率预测与方法展示。输出基于历史赛果、Elo 评分与滚动时间验证，"
+    "过往表现不代表未来结果。预测值是研究估计，不是赛果保证。"
 )
 
 st.set_page_config(
@@ -217,6 +217,18 @@ def future_fixtures(fixtures: pd.DataFrame) -> pd.DataFrame:
     return frame.loc[dates.dt.normalize() >= start_of_today].sort_values("date").reset_index(drop=True)
 
 
+def analysis_fixtures(fixtures: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
+    """Prefer upcoming matches; after the tournament, keep the full schedule analyzable."""
+    upcoming = future_fixtures(fixtures)
+    if not upcoming.empty:
+        return upcoming, False
+    if fixtures.empty:
+        return fixtures, False
+    archived = fixtures.copy()
+    archived["date"] = pd.to_datetime(archived["date"], utc=True)
+    return archived.sort_values("date").reset_index(drop=True), True
+
+
 def fixture_label(row: pd.Series) -> str:
     kickoff = pd.Timestamp(row["date"])
     if kickoff.tzinfo is None:
@@ -267,9 +279,9 @@ def _ensemble_path() -> Path:
 
 
 def sidebar(results: pd.DataFrame, model: FootballOutcomeModel, summary: LoadSummary | None) -> float:
-    st.sidebar.markdown(f"## ⚽ {APP_NAME}")
+    st.sidebar.markdown(f"## {APP_NAME}")
     st.sidebar.caption(APP_TAGLINE)
-    bankroll = st.sidebar.number_input("资金池 ($)", min_value=10.0, value=70.0, step=5.0)
+    bankroll = st.sidebar.number_input("参考资金池 ($)", min_value=10.0, value=70.0, step=5.0)
     st.sidebar.markdown(f"历史比赛：**{len(results):,}** 场")
     if summary:
         st.sidebar.success(f"模型就绪 · {summary.teams} 支球队")
@@ -288,17 +300,17 @@ def sidebar(results: pd.DataFrame, model: FootballOutcomeModel, summary: LoadSum
         st.sidebar.write(f"准确率：{m.accuracy:.1%}")
 
     with st.sidebar.expander("模型与数据"):
-        if st.button("快速重训", key="sb_fast", use_container_width=True):
+        if st.button("快速重训", key="sb_fast", width="stretch"):
             st.session_state.force_retrain = True
             st.session_state.train_calibrate = False
             st.session_state.pop("football_stack", None)
             st.rerun()
-        if st.button("完整重训 + 校准", key="sb_full", use_container_width=True):
+        if st.button("完整重训 + 校准", key="sb_full", width="stretch"):
             st.session_state.force_retrain = True
             st.session_state.train_calibrate = True
             st.session_state.pop("football_stack", None)
             st.rerun()
-        if st.button("下载最新数据", key="sb_dl", use_container_width=True):
+        if st.button("下载最新数据", key="sb_dl", width="stretch"):
             with st.spinner("正在下载比赛、进球、点球、名单、WC2026 xG 与 StatsBomb 国际赛数据…"):
                 download_all(prefer_kaggle=True)
             load_results.clear()
@@ -338,12 +350,12 @@ def render_tactical_panel(
                     )
                     if mq.sample_matches > 0:
                         st.markdown("**比赛质量 (xG / 射正)**")
-                        st.dataframe(quality_profile_to_dataframe(mq), use_container_width=True, hide_index=True)
+                        st.dataframe(quality_profile_to_dataframe(mq), width="stretch", hide_index=True)
                 intl = build_international_tactical_profile(
                     results, goalscorers, team, match_date, elo, prediction_context="world_cup"
                 )
                 st.markdown("**国家队层面**")
-                st.dataframe(tactical_profile_to_dataframe(intl), use_container_width=True, hide_index=True)
+                st.dataframe(tactical_profile_to_dataframe(intl), width="stretch", hide_index=True)
                 club = build_club_tactical_proxy(merged_squads, team)
                 if club:
                     st.markdown("**俱乐部 proxy（已降权 ~72%）**")
@@ -356,16 +368,16 @@ def render_tactical_panel(
                                 {"指标": "防守动作/90", "数值": f"{club.defensive_actions:.2f}"},
                             ]
                         ),
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True,
                     )
                 fp = build_team_football_profile(merged_squads, team)
                 if fp:
                     st.markdown(f"**风格** {fp.style_label} · **阵型** {fp.formation_hint}")
                     st.caption("阵型由估值首发 XI 按位置槽位拟合（1 门将 + 标准模板），非单纯全队 Top11。")
-                    st.dataframe(profile_to_dataframe(fp), use_container_width=True, hide_index=True)
+                    st.dataframe(profile_to_dataframe(fp), width="stretch", hide_index=True)
                     st.markdown("**预计首发结构**")
-                    st.dataframe(tactical_detail_to_dataframe(fp), use_container_width=True, hide_index=True)
+                    st.dataframe(tactical_detail_to_dataframe(fp), width="stretch", hide_index=True)
 
 
 def render_player_panel(
@@ -404,14 +416,14 @@ def render_player_panel(
                 st.markdown("**当前贡献 TOP（俱乐部 per-90 + 国家队近12月）**")
                 st.dataframe(
                     players_to_dataframe(summary.top_contributors),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
 
         h2h = head_to_head_scorers(goalscorers, team_a, team_b)
         st.markdown("#### 近15年交锋射手")
         if h2h:
-            st.dataframe(h2h_scorers_to_dataframe(h2h), use_container_width=True, hide_index=True)
+            st.dataframe(h2h_scorers_to_dataframe(h2h), width="stretch", hide_index=True)
         else:
             st.caption("两队暂无交锋进球记录。")
 
@@ -451,7 +463,7 @@ def render_player_explorer(
     tab_squad, tab_chart = st.tabs(["阵容详情", "贡献指数"])
 
     with tab_squad:
-        st.dataframe(players_to_dataframe(summary.top_contributors), use_container_width=True, hide_index=True)
+        st.dataframe(players_to_dataframe(summary.top_contributors), width="stretch", hide_index=True)
 
     with tab_chart:
         if summary.top_contributors:
@@ -467,7 +479,7 @@ def render_player_explorer(
                 color="贡献指数", color_continuous_scale="Teal",
             )
             fig.update_layout(xaxis_tickangle=-35)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.warning("暂无数据，请先下载世界杯名单。")
 
@@ -550,7 +562,7 @@ def render_model_panel(model: FootballOutcomeModel, summary: LoadSummary | None)
     if m.calibration_mean_predicted:
         st.plotly_chart(
             calibration_chart(m.calibration_fractions, m.calibration_mean_predicted, lang="zh"),
-            use_container_width=True,
+            width="stretch",
         )
 
     if ensemble_path.exists() and wf_summary:
@@ -571,7 +583,7 @@ def render_model_panel(model: FootballOutcomeModel, summary: LoadSummary | None)
                     "rps_ensemble": "集成RPS",
                 }
             )
-            st.dataframe(wf_display, use_container_width=True, hide_index=True)
+            st.dataframe(wf_display, width="stretch", hide_index=True)
 
 
 # ── 比赛分析报告 ──────────────────────────────────────────────────────────────
@@ -601,7 +613,7 @@ def render_form_comparison(prediction: MatchPrediction) -> None:
                 },
             ]
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -668,7 +680,7 @@ def render_prediction_report(
                 },
             ]
         )
-        st.dataframe(comp_df, use_container_width=True, hide_index=True)
+        st.dataframe(comp_df, width="stretch", hide_index=True)
 
     st.markdown("#### 比分与进球预测")
     if prediction.score_prediction:
@@ -714,7 +726,7 @@ def render_prediction_report(
         with c1:
             st.plotly_chart(
                 top_scorelines_chart(prediction.team_a, prediction.team_b, sp.top_scorelines, lang="zh"),
-                use_container_width=True,
+                width="stretch",
             )
         with c2:
             st.plotly_chart(
@@ -725,7 +737,7 @@ def render_prediction_report(
                     most_likely=(sp.most_likely.goals_a, sp.most_likely.goals_b),
                     lang="zh",
                 ),
-                use_container_width=True,
+                width="stretch",
             )
 
     render_tactical_panel(
@@ -743,13 +755,13 @@ def render_prediction_report(
         goalscorers, merged_squads, prediction.team_a, prediction.team_b, expanded=True
     )
 
-    st.markdown("#### 观赛指南（仅模型概率，不含市场赔率）")
+    st.markdown("#### 概率解读（仅模型输出，不含市场赔率）")
     st.info(guide.action_summary)
     b1, b2, b3, b4 = st.columns(4)
     b1.metric("胜平负倾向", guide.primary_outcome, f"{guide.primary_probability:.1%}")
     b2.metric("进球倾向", guide.over_25_pick, f"{guide.over_25_probability:.1%}")
     b3.metric("BTTS 倾向", guide.btts_pick, f"{guide.btts_probability:.1%}")
-    b4.metric("仓位上限", f"${guide.suggested_stake_usd:.2f}", f"{guide.confidence_tier}置信")
+    b4.metric("置信分层", guide.confidence_tier, f"{guide.primary_probability:.1%}")
 
     with st.expander("分析依据与风险提示"):
         st.markdown("**模型依据**")
@@ -764,11 +776,11 @@ def render_prediction_report(
 
     st.plotly_chart(
         probability_comparison_chart(prediction.team_a, prediction.team_b, probs, lang="zh"),
-        use_container_width=True,
+        width="stretch",
     )
     st.plotly_chart(
         elo_comparison_chart(elo.to_dataframe(), prediction.team_a, prediction.team_b, lang="zh"),
-        use_container_width=True,
+        width="stretch",
     )
     render_form_comparison(prediction)
 
@@ -779,9 +791,9 @@ def render_prediction_report(
 def main() -> None:
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
     st.markdown(
-        f'<div class="main-header"><h1>⚽ {APP_NAME}</h1>'
+        f'<div class="main-header"><h1>{APP_NAME}</h1>'
         f'<p class="tagline">{APP_TAGLINE}</p>'
-        "<p>Dixon–Coles · 有序 Logit · 多项 Logit · 球员情报 · 2026 世界杯赛程</p></div>",
+        "<p>Dixon–Coles · ordered logit · multinomial logit · walk-forward validation · FIFA World Cup 2026</p></div>",
         unsafe_allow_html=True,
     )
     st.markdown(f'<div class="disclaimer-box">{DISCLAIMER}</div>', unsafe_allow_html=True)
@@ -795,17 +807,26 @@ def main() -> None:
     bankroll = sidebar(results, model, summary)
 
     all_fixtures = load_fixtures_csv(CONFIG.fixtures_csv)
-    upcoming = future_fixtures(all_fixtures)
+    upcoming, schedule_archived = analysis_fixtures(all_fixtures)
 
-    tab_schedule, tab_predict, tab_players, tab_model = st.tabs(
-        ["📅 赛程中心", "🔮 比赛分析", "👤 球员情报", "🧪 模型实验室"]
+    view = st.segmented_control(
+        "视图",
+        ["赛程", "比赛分析", "球员情报", "模型实验室"],
+        default="赛程",
+        key="main_view",
+        label_visibility="collapsed",
+        width="stretch",
     )
+    if view is None:
+        view = "赛程"
 
-    with tab_schedule:
-        st.markdown("### 📅 未来赛程")
+    if view == "赛程":
+        st.markdown("### 📅 赛程")
         if upcoming.empty:
-            st.warning("暂无未来赛程。请在侧边栏点击「下载最新数据」刷新 2026 世界杯赛程。")
+            st.warning("暂无赛程。请在侧边栏点击「下载最新数据」刷新 2026 世界杯赛程。")
         else:
+            if schedule_archived:
+                st.info("当前日期已超过赛程窗口，以下为完整世界杯赛程，可用于赛后复核。")
             groups = ["全部"] + sorted(
                 {clean_fixture_field(r.get("group")) for _, r in upcoming.iterrows() if clean_fixture_field(r.get("group"))}
             )
@@ -813,20 +834,22 @@ def main() -> None:
             shown = upcoming if group_filter == "全部" else upcoming[
                 upcoming["group"].map(clean_fixture_field) == group_filter
             ]
-            st.metric("待赛场次", len(shown))
-            st.dataframe(fixtures_table(shown), use_container_width=True, hide_index=True)
+            st.metric("赛程场次" if schedule_archived else "待赛场次", len(shown))
+            st.dataframe(fixtures_table(shown), width="stretch", hide_index=True)
 
-    with tab_players:
+    elif view == "球员情报":
         render_player_explorer(goalscorers, merged_squads, upcoming)
 
-    with tab_model:
+    elif view == "模型实验室":
         render_model_panel(model, summary)
 
-    with tab_predict:
-        st.markdown("### 🔮 比赛 ML 分析")
+    else:
+        st.markdown("### 🔮 比赛分析")
         if upcoming.empty:
-            st.warning("暂无未来赛程可分析。")
+            st.warning("暂无赛程可分析。")
             return
+        if schedule_archived:
+            st.caption("赛程已结束。可选择历史场次，复核模型在赛前信息下的概率输出。")
 
         labels = [fixture_label(upcoming.iloc[i]) for i in range(len(upcoming))]
         choice = st.selectbox("选择比赛", labels, index=0)
@@ -852,7 +875,7 @@ def main() -> None:
         )
 
         knockout = str(row.get("stage", "group")).lower() == "knockout"
-        analyze = st.button("开始 ML 分析", type="primary", use_container_width=True)
+        analyze = st.button("开始 ML 分析", type="primary", width="stretch")
 
         if analyze:
             with st.spinner("正在运行集成模型…"):
@@ -866,8 +889,23 @@ def main() -> None:
                     stage=str(row.get("stage", "group")),
                 )
                 guide = build_betting_guide(prediction, model=model, bankroll=bankroll)
+            st.session_state["last_analysis"] = {
+                "label": choice,
+                "prediction": prediction,
+                "guide": guide,
+            }
+
+        cached = st.session_state.get("last_analysis")
+        if cached and cached.get("label") == choice:
             render_prediction_report(
-                prediction, guide, elo, results, goalscorers, merged_squads, intl_match_stats, match_date=kickoff
+                cached["prediction"],
+                cached["guide"],
+                elo,
+                results,
+                goalscorers,
+                merged_squads,
+                intl_match_stats,
+                match_date=kickoff,
             )
 
 

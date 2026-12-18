@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Jamie system architecture</title>
+  <desc id="arch-desc">Data sources feed feature construction, three probabilistic models, an ensemble, and the analysis dashboard.</desc>
+  <rect width="980" height="420" fill="#f8fafc"/>
+  <text x="490" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#0f172a">Figure 1. System architecture</text>
+  <rect x="24" y="64" width="200" height="300" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="124" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Data layer</text>
+  <text x="40" y="124" font-family="Georgia, serif" font-size="12" fill="#334155">International results</text>
+  <text x="40" y="148" font-family="Georgia, serif" font-size="12" fill="#334155">Goalscorers / shootouts</text>
+  <text x="40" y="172" font-family="Georgia, serif" font-size="12" fill="#334155">WC 2026 fixtures</text>
+  <text x="40" y="196" font-family="Georgia, serif" font-size="12" fill="#334155">Squads and per-90</text>
+  <text x="40" y="220" font-family="Georgia, serif" font-size="12" fill="#334155">xG and match stats</text>
+  <text x="40" y="244" font-family="Georgia, serif" font-size="12" fill="#334155">FIFA rankings</text>
+  <text x="40" y="280" font-family="Georgia, serif" font-size="11" fill="#64748b">Point-in-time joins</text>
+  <text x="40" y="300" font-family="Georgia, serif" font-size="11" fill="#64748b">Canonical team names</text>
+  <rect x="268" y="64" width="200" height="300" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="368" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Representation</text>
+  <text x="284" y="124" font-family="Georgia, serif" font-size="12" fill="#334155">Elo ratings</text>
+  <text x="284" y="148" font-family="Georgia, serif" font-size="12" fill="#334155">Form windows (5 / 10)</text>
+  <text x="284" y="172" font-family="Georgia, serif" font-size="12" fill="#334155">Attack / defence rates</text>
+  <text x="284" y="196" font-family="Georgia, serif" font-size="12" fill="#334155">Competition tier</text>
+  <text x="284" y="220" font-family="Georgia, serif" font-size="12" fill="#334155">Time-decay weights</text>
+  <text x="284" y="244" font-family="Georgia, serif" font-size="12" fill="#334155">Tactical covariates</text>
+  <text x="284" y="280" font-family="Georgia, serif" font-size="11" fill="#64748b">Training features exclude</text>
+  <text x="284" y="300" font-family="Georgia, serif" font-size="11" fill="#64748b">static club overlays</text>
+  <rect x="512" y="64" width="200" height="300" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="612" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Model layer</text>
+  <text x="528" y="124" font-family="Georgia, serif" font-size="12" fill="#334155">Dixon–Coles Poisson</text>
+  <text x="528" y="148" font-family="Georgia, serif" font-size="12" fill="#334155">Ordered logit</text>
+  <text x="528" y="172" font-family="Georgia, serif" font-size="12" fill="#334155">Multinomial logit</text>
+  <text x="528" y="196" font-family="Georgia, serif" font-size="12" fill="#334155">Isotonic calibration</text>
+  <text x="528" y="220" font-family="Georgia, serif" font-size="12" fill="#334155">Walk-forward weights</text>
+  <text x="528" y="244" font-family="Georgia, serif" font-size="12" fill="#334155">Score matrix</text>
+  <text x="528" y="280" font-family="Georgia, serif" font-size="11" fill="#64748b">Outputs: 1X2, scores,</text>
+  <text x="528" y="300" font-family="Georgia, serif" font-size="11" fill="#64748b">uncertainty, advance</text>
+  <rect x="756" y="64" width="200" height="300" rx="8" fill="#ffffff" stroke="#334155"/>
+  <text x="856" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#0f172a">Analysis layer</text>
+  <text x="772" y="124" font-family="Georgia, serif" font-size="12" fill="#334155">Match analyzer</text>
+  <text x="772" y="148" font-family="Georgia, serif" font-size="12" fill="#334155">Tactical profiles</text>
+  <text x="772" y="172" font-family="Georgia, serif" font-size="12" fill="#334155">Squad intelligence</text>
+  <text x="772" y="196" font-family="Georgia, serif" font-size="12" fill="#334155">Model laboratory</text>
+  <text x="772" y="220" font-family="Georgia, serif" font-size="12" fill="#334155">Baseline comparison</text>
+  <text x="772" y="244" font-family="Georgia, serif" font-size="12" fill="#334155">Streamlit dashboard</text>
+  <text x="772" y="280" font-family="Georgia, serif" font-size="11" fill="#64748b">Research interface</text>
+  <text x="772" y="300" font-family="Georgia, serif" font-size="11" fill="#64748b">Not a wagering system</text>
+  <polygon points="224,214 268,214 268,206 284,220 268,234 268,226 224,226" fill="#0f766e"/>
+  <polygon points="468,214 512,214 512,206 528,220 512,234 512,226 468,226" fill="#0f766e"/>
+  <polygon points="712,214 756,214 756,206 772,220 756,234 756,226 712,226" fill="#0f766e"/>
+</svg>
