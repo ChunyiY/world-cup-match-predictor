@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-labelledby="arch-title arch-desc">
-  <title id="arch-title">Jamie system architecture</title>
+  <title id="arch-title">World Cup Match Predictor system architecture</title>
   <desc id="arch-desc">Data sources feed feature construction, three probabilistic models, an ensemble, and the analysis dashboard.</desc>
   <rect width="980" height="420" fill="#f8fafc"/>
   <text x="490" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#0f172a">Figure 1. System architecture</text>

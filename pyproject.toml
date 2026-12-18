@@ -1,7 +1,7 @@
 [project]
-name = "jamie-wc-agent"
+name = "world-cup-match-predictor"
 version = "1.0.0"
-description = "Jamie: probabilistic forecasting for international football and FIFA World Cup 2026 match analysis"
+description = "World Cup Match Predictor for international football and the FIFA World Cup 2026"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

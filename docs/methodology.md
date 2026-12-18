@@ -4,7 +4,7 @@ This note records the modelling choices implemented in `src/` so that the README
 
 ## Scope
 
-Jamie is a probabilistic forecasting system for international football, with a World Cup 2026 analysis interface. The scientific target is the pre-match distribution over win, draw, and loss, together with a compatible score distribution. Market comparison utilities that exist in the repository are optional diagnostics; they are not part of the core estimator.
+World Cup Match Predictor is a probabilistic forecasting system for international football, with a World Cup 2026 analysis interface. The scientific target is the pre-match distribution over win, draw, and loss, together with a compatible score distribution. Market comparison utilities that exist in the repository are optional diagnostics; they are not part of the core estimator.
 
 ## Point-in-time features
 

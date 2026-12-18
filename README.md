@@ -1,18 +1,18 @@
-# Jamie: Probabilistic Forecasting for International Football
+# World Cup Match Predictor
 
 **An ensemble statistical system for FIFA World Cup 2026 match analysis**
 
-Jamie estimates win / draw / loss probabilities, exact-score distributions, and knockout advancement chances from historical international results, Elo ratings, and competition-aware sample weights. The repository is a research codebase with a Streamlit dashboard for inspecting fixtures, model components, and validation metrics.
+World Cup Match Predictor estimates win / draw / loss probabilities, exact-score distributions, and knockout advancement chances from historical international results, Elo ratings, and competition-aware sample weights. The repository is a research codebase with a Streamlit dashboard for inspecting fixtures, model components, and validation metrics.
 
 <p align="center">
-  <img src="assets/figures/system-architecture.svg" alt="System architecture of the Jamie forecasting stack" width="920"/>
+  <img src="assets/figures/system-architecture.svg" alt="System architecture of the forecasting stack" width="920"/>
 </p>
 
 ---
 
 ## Abstract
 
-International football forecasting is a low-scoring, high-variance prediction problem. Match outcomes are ordered categories, draws are common, and the information content of a friendly is not comparable to that of a World Cup fixture. Jamie addresses this setting with a three-component ensemble:
+International football forecasting is a low-scoring, high-variance prediction problem. Match outcomes are ordered categories, draws are common, and the information content of a friendly is not comparable to that of a World Cup fixture. World Cup Match Predictor addresses this setting with a three-component ensemble:
 
 1. a Dixon–Coles Poisson score model that produces a joint distribution over scorelines;
 2. a draw-aware ordered logistic model on engineered match features;
@@ -337,8 +337,8 @@ Runtime artefacts (`elo_ratings.csv`, `models/*.joblib`) are regenerated from th
 ## 6. Reproducibility
 
 ```bash
-git clone <repository-url>
-cd jamie-wc-agent
+git clone https://github.com/ChunyiY/world-cup-match-predictor.git
+cd world-cup-match-predictor
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -362,7 +362,7 @@ Continuous integration installs the pinned scientific stack and runs the test su
 ## 7. Repository layout
 
 ```
-jamie-wc-agent/
+world-cup-match-predictor/
 ├── app.py                      # Streamlit research dashboard
 ├── assets/figures/             # Architecture, pipeline, and validation diagrams
 ├── docs/methodology.md         # Extended methods notes
@@ -398,8 +398,8 @@ jamie-wc-agent/
 If you use this codebase, cite it as:
 
 ```bibtex
-@software{jamie_wc_forecast_2026,
-  title  = {Jamie: Probabilistic Forecasting for International Football},
+@software{world_cup_match_predictor_2026,
+  title  = {World Cup Match Predictor},
   author = {Yang, Chunyi},
   year   = {2026},
   note   = {Ensemble Dixon--Coles, ordered logit, and multinomial models for FIFA World Cup 2026 match analysis}

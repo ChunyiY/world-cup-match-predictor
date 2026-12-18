@@ -1,6 +1,6 @@
 # Data files
 
-Jamie reads local CSV tables and can refresh them from the public upstream sources.
+World Cup Match Predictor reads local CSV tables and can refresh them from the public upstream sources.
 
 ```bash
 python scripts/download_data.py --all

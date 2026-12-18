@@ -1,4 +1,4 @@
-"""Jamie — international football forecasting dashboard (fixtures, models, squad context)."""
+"""World Cup Match Predictor — international football forecasting dashboard."""
 
 from __future__ import annotations
 
